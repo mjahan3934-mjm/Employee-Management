@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="login">
+    <form id="loginForm">
+      <h1>Sign in</h1>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="primary">Sign in</button>
+      <small>Demo account: admin / admin123</small>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+  <header>
+    <h1>Staff directory</h1>
+    <div class="actions">
+      <button id="logoutBtn">Sign out</button>
+      <button id="exportBtn">Export CSV</button>
+      <button id="addBtn" class="primary">Add employee</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="kpis" class="kpis" aria-label="Summary"></section>
+    <nav id="tags" class="tags" aria-label="Filter by department"></nav>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search name, email or role" aria-label="Search employees">
+      <select id="sort" aria-label="Sort by">
+        <option value="name">Sort by name</option>
+        <option value="salary">Highest salary</option>
+        <option value="joined">Newest joiners</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Employee</th><th>Department</th><th>Status</th><th>Salary</th><th>Joined</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>No employees match. Clear the search or choose another department.</p>
+  </main>
+
+  </div>
+
+  <dialog id="editor">
+    <form id="form">
+      <h2 id="editorTitle"></h2>
+      <label>Full name <input name="name" required maxlength="60"></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Job title <input name="role" required maxlength="60"></label>
+      <label>Department <select name="department"></select></label>
+      <label>Status
+        <select name="status"><option>Active</option><option>On leave</option><option>Inactive</option></select>
+      </label>
+      <label>Annual salary (BDT ৳) <input name="salary" type="number" min="0" step="1" required></label>
+      <label>Join date <input name="joined" type="date" required></label>
+      <p id="error" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button class="primary">Save employee</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm">
+    <p id="confirmText"></p>
+    <div class="actions">
+      <button data-close>Cancel</button>
+      <button id="deleteBtn" class="danger">Delete employee</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
